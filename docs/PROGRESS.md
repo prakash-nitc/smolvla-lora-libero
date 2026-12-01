@@ -29,3 +29,5 @@ Status key: **DONE** · **PARTIAL** · **PENDING**
 - **Budget DONE (D9)**: 1.22 s/step at batch 32 → every LoRA run is 6,000 steps. LoRA rank 64 trains 2,970,624 of 453,016,800 params.
 - **Running now** (`scripts/run_queue.sh`): training queue (main run first, then ablations, then extra seeds) and eval queue (reproduction at n_action_steps=1, chunk sweep 50/10/30, then each trained model).
 - Problem found and fixed: a repeated `--policy.path` flag is silently ignored by LeRobot, so eval configs now contain only the protocol.
+- **Reproduction DONE, did not match:** public checkpoint scores **69.0%** (69/100, Wilson 59.4–77.2%) vs paper 90% (`results/eval/public_nas1.json`). Likely the public checkpoint isn't the paper's exact model (605M, all VLM layers). Write-up in `docs/RESULTS.md`.
+- Written: `docs/01_CONCEPTS.md`, `docs/02_ARCHITECTURE.md` (shapes from the real debug run). Chunk sweep and main LoRA run in progress.
