@@ -15,6 +15,6 @@ OUT="$(dirname "$0")/versions.txt"
   echo "## dataset revision(s) (filled by scripts/smoke_test.sh)"
   cat "$(dirname "$0")/dataset_revision.txt" 2>/dev/null || echo "not recorded yet"
   echo "## pip freeze"
-  pip freeze
+  (uv pip freeze 2>/dev/null || pip freeze)
 } > "$OUT"
 echo "wrote $OUT"
