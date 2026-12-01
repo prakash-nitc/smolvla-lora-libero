@@ -60,3 +60,11 @@ Every non-trivial choice, why it was made, and what we gave up. Newest at the bo
 - **How I'd say it in an interview:** "For the main run I used LeRobot's documented LoRA recipe unchanged, so the only thing being tested is LoRA vs full fine-tuning."
 - **Tradeoff:** No hyper-parameter search; a tuned LoRA might do better.
 - **Note:** The learning-rate schedule (warm-up + cosine decay) automatically shrinks to fit shorter runs (`lerobot/optim/schedulers.py:145-160`), so short runs still get a complete schedule.
+
+### D9: Run budget: every LoRA run = 6,000 steps × batch 32, seed 1000; evals = 100 episodes
+- **Measured speed:** 200 LoRA steps at batch 32 took 1.22 s/step while sharing the GPU (`outputs/logs/train_train_lora_r64_s1000_20261202_023046.log`, `step:200 ... step_s:1.221`), and one 100-episode eval is ~10 batches of ~220 s (`outputs/smoke/4_timing_b10.log`, `eval_s: 221.6` for 10 parallel episodes).
+- **Options considered:** A) one long main run (e.g. 20k+ steps) and no ablations. B) the same short budget for every run (main + 2 rank + 2 placement variants), then extra seeds of the main run if time remains. C) paper-length runs (100k steps): impossible in our time.
+- **Chosen:** B. 6,000 steps per run (~2 h each); training and evaluation run in two parallel queues (`scripts/run_queue.sh`).
+- **Why:** The interview is close, so every deliverable needs at least one real number. Giving all LoRA runs the *same* budget means the rank and placement comparisons change exactly one thing. The main run (rank 64, default placement) doubles as the reference point for both ablations.
+- **How I'd say it in an interview:** "With limited GPU time I gave every LoRA run the same 6k-step budget, so ablations are fair to each other, and I'm explicit that this is ~6% of the paper's 100k training steps."
+- **Tradeoff:** 6k steps × 32 = 192k samples, under one pass over the 273k-frame dataset; the paper trains 100k steps × 64. Our LoRA numbers are therefore a **short-budget** result and are expected to be below the fully trained checkpoint. Ablations use 1 seed; only the main run gets extra seeds (2000, 3000), and only if time allows.
