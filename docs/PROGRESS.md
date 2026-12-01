@@ -5,11 +5,11 @@ Status key: **DONE** · **PARTIAL** · **PENDING**
 | Phase | Status |
 |---|---|
 | 0 Server check | DONE |
-| 1 Setup + smoke test | PARTIAL (env done; smoke test next) |
-| 2 Reproduction + chunk sweep | PENDING (protocol + configs drafted) |
-| 3 Timing + budget | PENDING |
-| 4 Main LoRA run | PENDING |
-| 5 Ablations | PENDING |
+| 1 Setup + smoke test | DONE |
+| 2 Reproduction + chunk sweep | RUNNING |
+| 3 Timing + budget | DONE (D9) |
+| 4 Main LoRA run | RUNNING |
+| 5 Ablations | QUEUED |
 | 6 Wrap-up | PENDING |
 
 ---
@@ -25,3 +25,7 @@ Status key: **DONE** · **PARTIAL** · **PENDING**
 - **Env DONE**: uv venv, Python 3.12, lerobot 0.7.0, torch 2.14.1+cu126. Needed CUDA-12 builds of torch/torchvision/torchcodec (D6, T2/T5/T6).
 - Scope reduced because the interview is close: Phase 2 (n_action_steps 1 & 50 first) → one main LoRA run → ablations only if time. Kept beginner-level by design.
 - **Next:** smoke test (1 LIBERO episode + frame, SmolVLA forward pass, 20-step training).
+- **Smoke test DONE**: 1 LIBERO episode ran (video saved), SmolVLA forward pass gives a (1, 50, 7) action chunk, 20-step LoRA training ran (loss 2.458 → 1.295, `outputs/smoke/3_train.log`).
+- **Budget DONE (D9)**: 1.22 s/step at batch 32 → every LoRA run is 6,000 steps. LoRA rank 64 trains 2,970,624 of 453,016,800 params.
+- **Running now** (`scripts/run_queue.sh`): training queue (main run first, then ablations, then extra seeds) and eval queue (reproduction at n_action_steps=1, chunk sweep 50/10/30, then each trained model).
+- Problem found and fixed: a repeated `--policy.path` flag is silently ignored by LeRobot, so eval configs now contain only the protocol.
