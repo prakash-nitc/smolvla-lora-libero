@@ -1,6 +1,4 @@
-# Phase 2: public fully fine-tuned SmolVLA on LIBERO-Spatial, paper protocol, n_action_steps=50
-# (draft: flag names to be verified with 'lerobot-eval --help' on the pinned lerobot 0.7.0)
---policy.path=HuggingFaceVLA/smolvla_libero
+# Evaluation protocol (same for every model; model passed via POLICY=...): LIBERO-Spatial, paper protocol, n_action_steps=50
 --env.type=libero
 --env.task=libero_spatial
 # 10 episodes per task x 10 tasks = 100 episodes (paper Sec 4.1: "10 trials per task")

@@ -45,3 +45,18 @@ Every non-trivial choice, why it was made, and what we gave up. Newest at the bo
 - **Why:** The server's NVIDIA driver is 535, which supports CUDA ≤ 12.2. The default PyPI wheel is built for CUDA 13.2 and fails with "The NVIDIA driver on your system is too old" (`outputs/logs/setup.log`). CUDA 12.x builds run on any 12.x driver, and torch 2.14.1 is inside lerobot 0.7.0's allowed range (`torch>=2.7,<2.16`).
 - **How I'd say it in an interview:** "The server driver only supports CUDA 12, so I pinned the CUDA 12.6 PyTorch build, which is still within LeRobot's supported range."
 - **Tradeoff:** One minor torch version older than the default; no admin action needed.
+
+### D7: Training data = `lerobot/libero` (all 4 suites), pinned to commit `a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4`
+- **Options considered:** A) `lerobot/libero` (MP4 video, 1.9 GB). B) `HuggingFaceVLA/libero` (same data as PNG, ~70 GB). C) only the LIBERO-Spatial episodes.
+- **Chosen:** A, all 1,693 episodes (`outputs/smoke/2_forward.log`), with the exact commit SHA saved in `env/dataset_revision.txt`.
+- **Why:** The LeRobot LIBERO docs recommend `lerobot/libero`. It is the same demonstrations in a 35× smaller format, and it loaded fine in the smoke test. Training on all four suites with a single multi-task model is what the paper does ("SmolVLA is always trained in a multi-task setting", Sec 4.1) and what the LeRobot PEFT guide example does. Filtering to Spatial-only would be an extra change to explain.
+- **How I'd say it in an interview:** "I trained on the standard LeRobot LIBERO dataset, all four suites, pinned to an exact commit, and evaluated on LIBERO-Spatial."
+- **Tradeoff:** With a short training budget, only about a quarter of the data is Spatial, so a Spatial-only model might score higher on Spatial. We chose to stay close to the standard recipe.
+
+### D8: Main LoRA configuration = LeRobot PEFT-guide defaults
+- **Options considered:** A) the PEFT guide's example (rank 64, alpha 64, LR 1e-3 → 1e-4, batch 32, default SmolVLA target modules). B) tune these ourselves.
+- **Chosen:** A (`configs/train_lora_r64.args`).
+- **Why:** The guide says LoRA's learning rate "can usually be scaled by a factor of 10 compared to the learning rate used for full fine-tuning (e.g., 1e-4 normal, so 1e-3 using LoRA)". The default targets for SmolVLA (installed source `lerobot/policies/smolvla/modeling_smolvla.py:473-482`) are LoRA on the action expert's `q_proj`/`v_proj` plus LoRA on the 5 state/action projection layers. That trains **2,970,624 of 453,016,800 parameters** (`outputs/smoke/3_train.log`, `num_learnable_params`). Using documented defaults means every choice has a citation.
+- **How I'd say it in an interview:** "For the main run I used LeRobot's documented LoRA recipe unchanged, so the only thing being tested is LoRA vs full fine-tuning."
+- **Tradeoff:** No hyper-parameter search; a tuned LoRA might do better.
+- **Note:** The learning-rate schedule (warm-up + cosine decay) automatically shrinks to fit shorter runs (`lerobot/optim/schedulers.py:145-160`), so short runs still get a complete schedule.
