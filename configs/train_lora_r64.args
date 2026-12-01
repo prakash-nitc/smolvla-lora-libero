@@ -1,0 +1,22 @@
+# MAIN LoRA run: LeRobot PEFT-guide defaults (rank 64, alpha 64, default SmolVLA targets)
+--policy.path=lerobot/smolvla_base
+--dataset.repo_id=lerobot/libero
+--dataset.revision=a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4
+# re-derive input/output features from the LIBERO dataset (base model was pretrained on SO-100 robots)
+--policy.input_features=null
+--policy.output_features=null
+--policy.push_to_hub=false
+# LoRA learning rate = 10x the full fine-tuning LR (LeRobot PEFT guide: 1e-4 -> 1e-3), decay target also 10x
+--policy.optimizer_lr=1e-3
+--policy.scheduler_decay_lr=1e-4
+--batch_size=32
+--steps=__STEPS__
+--save_freq=__SAVE__
+--log_freq=100
+# no in-training sim eval: every model is evaluated afterwards with the same protocol (scripts/eval.sh)
+--env_eval_freq=0
+--trackio.enable=false
+--seed=__SEED__
+--peft.method_type=LORA
+--peft.r=64
+--peft.lora_alpha=64
