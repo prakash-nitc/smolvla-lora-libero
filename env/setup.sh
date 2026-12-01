@@ -22,6 +22,12 @@ source "$VENV/bin/activate"
 # 3) lerobot with the three extras we need, pinned
 uv pip install "lerobot[smolvla,libero,peft]==${LEROBOT_VERSION}"
 
-# 4) record versions
+# 4) swap torch for a CUDA 12 build. The default PyPI torch is built for CUDA 13, which needs a
+#    newer NVIDIA driver than the server has (535 = CUDA 12.2). cu126 wheels run on any 12.x driver.
+#    (see docs/TROUBLESHOOTING.md)
+uv pip install "torch==2.14.1" torchvision --index-url https://download.pytorch.org/whl/cu126
+python -c "import torch; assert torch.cuda.is_available(), 'CUDA not available'; print('torch', torch.__version__, 'on', torch.cuda.get_device_name(0))"
+
+# 5) record versions
 bash "$(dirname "$0")/record_versions.sh"
 echo "Setup done. Activate with: source $VENV/bin/activate ; export MUJOCO_GL=egl"
