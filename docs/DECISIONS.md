@@ -31,3 +31,17 @@ Every non-trivial choice, why it was made, and what we gave up. Newest at the bo
 - **Why:** The paper's own "action execution steps" ablation (Table 13) uses exactly 1/10/30/50 and reports Spatial = 89/89/76/54. Using the same values lets us put our curve next to theirs. 50 is the full chunk (`chunk_size=50`, paper Sec 4.3).
 - **How I'd say it in an interview:** "I swept the same execution lengths the paper ablates, so my curve is directly comparable to their Table 13."
 - **Tradeoff:** No point between 10 and 30. Note the paper's Table 13 used a from-scratch ablation model with a frozen VLM (Sec 4.7), not the released checkpoint, so the shape matters more than exact numbers.
+
+### D5: Python environment via `uv` (not conda)
+- **Options considered:** A) conda/miniforge in the home folder. B) `uv` (single binary) with a uv-managed Python 3.12 venv. C) system Python.
+- **Chosen:** B. The venv is at `~/venvs/smolvla`, created by `env/setup.sh`.
+- **Why:** The server has no conda and no sudo, and its system Python is 3.10, but lerobot 0.7.0 needs Python ≥ 3.12 (`outputs/check_server.txt`, PyPI metadata). `uv` installs both Python 3.12 and the packages into the home folder with one command, so no admin rights are needed.
+- **How I'd say it in an interview:** "No admin rights on the shared server, so I used uv to get a pinned Python 3.12 environment entirely in my home folder."
+- **Tradeoff:** One more tool to know about; conda users would need to translate the setup script.
+
+### D6: PyTorch CUDA 12.6 build instead of the default CUDA 13 build
+- **Options considered:** A) default PyPI torch (2.15.0+cu132). B) torch 2.14.1+cu126 from the PyTorch index. C) ask admins to update the driver.
+- **Chosen:** B.
+- **Why:** The server's NVIDIA driver is 535, which supports CUDA ≤ 12.2. The default PyPI wheel is built for CUDA 13.2 and fails with "The NVIDIA driver on your system is too old" (`outputs/logs/setup.log`). CUDA 12.x builds run on any 12.x driver, and torch 2.14.1 is inside lerobot 0.7.0's allowed range (`torch>=2.7,<2.16`).
+- **How I'd say it in an interview:** "The server driver only supports CUDA 12, so I pinned the CUDA 12.6 PyTorch build, which is still within LeRobot's supported range."
+- **Tradeoff:** One minor torch version older than the default; no admin action needed.

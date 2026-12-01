@@ -25,7 +25,12 @@ uv pip install "lerobot[smolvla,libero,peft]==${LEROBOT_VERSION}"
 # 4) swap torch for a CUDA 12 build. The default PyPI torch is built for CUDA 13, which needs a
 #    newer NVIDIA driver than the server has (535 = CUDA 12.2). cu126 wheels run on any 12.x driver.
 #    (see docs/TROUBLESHOOTING.md)
-uv pip install "torch==2.14.1" torchvision --index-url https://download.pytorch.org/whl/cu126
+#    All three torch-family packages must be swapped together: torchvision and torchcodec from PyPI are
+#    built for the CUDA-13 torch and fail to load otherwise (T2, T5, T6 in TROUBLESHOOTING.md).
+export UV_HTTP_TIMEOUT=900
+uv pip install "torch==2.14.1" "torchvision==0.29.1" "torchcodec==0.17.0+cu126" \
+  --index-url https://download.pytorch.org/whl/cu126
+python -c "from torchcodec.decoders import VideoDecoder; import peft; print('torchcodec + peft import OK')"
 python -c "import torch; assert torch.cuda.is_available(), 'CUDA not available'; print('torch', torch.__version__, 'on', torch.cuda.get_device_name(0))"
 
 # 5) record versions
