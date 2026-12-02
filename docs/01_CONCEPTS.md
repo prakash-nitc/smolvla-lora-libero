@@ -144,7 +144,7 @@ and checkpoint size (LoRA saves only the adapter). Compute per step is similar b
 through the whole network.
 
 **In our project:** The public checkpoint trains ~97M parameters (`results/model_summary.json`); our LoRA run trains ~3M.
-Result: LoRA **45% / 46%** (2 seeds) vs **69%** for the public model, with 3.05% of its trainable parameters and ~1.5 GPU-hours (`results/tables.md`). Unfair differences: the public model is bigger and trained much longer.
+Result: LoRA **45% / 46% / 48%** (3 seeds, mean 46.3%) vs **69%** for the public model, with 3.05% of its trainable parameters and ~1.5 GPU-hours (`results/tables.md`). Unfair differences: the public model is bigger and trained much longer.
 
 **Follow-ups:**
 - *Why did LoRA training still take ~1.2 s/step?* Because the forward and backward pass still go through the whole 450M network; LoRA saves memory, not much compute.

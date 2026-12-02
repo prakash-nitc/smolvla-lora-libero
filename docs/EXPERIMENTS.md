@@ -1,6 +1,6 @@
 # Experiments
 
-Status: **DONE** except E11 (PENDING). One row per run. Every flag: `configs/` + `outputs/eval/<run>/command.txt` (server).
+Status: **DONE**. One row per run. Every flag: `configs/` + `outputs/eval/<run>/command.txt` (server).
 Summaries: `results/all_runs.csv`, `results/tables.md`. The whole plan as code: `scripts/run_queue.sh`.
 
 All evals: LIBERO-Spatial, 10 tasks × 10 episodes, hard resets, fixed init states, seed 1000 (`configs/eval_protocol_nas*.args`).
@@ -18,6 +18,6 @@ All training: from `lerobot/smolvla_base`, dataset `lerobot/libero` @ `a1aaacb�
 | E8 | 5 | LoRA attn-only | projections: LoRA → frozen | 1000 | 1 | 43% (33.7–52.8) | DONE | `results/eval/lora_attn_only_s1000_nas1.json` |
 | E9 | 5 | LoRA attn + full proj | projections: LoRA → fully trained | 1000 | 1 | 52% (42.3–61.5) | DONE | `results/eval/lora_attn_fullproj_s1000_nas1.json` |
 | E10 | 5 | LoRA r64 (main) | training seed 1000 → 2000 | 2000 | 1 | 46% (36.6–55.7) | DONE | `results/eval/lora_r64_s2000_nas1.json` |
-| E11 | 5 | LoRA r64 (main) | training seed 1000 → 3000 | 3000 | 1 | – | PENDING | |
+| E11 | 5 | LoRA r64 (main) | training seed 1000 → 3000 | 3000 | 1 | 48% (38.5–57.7) | DONE | `results/eval/lora_r64_s3000_nas1.json` |
 
 Smoke/timing runs (not results): `outputs/smoke/` on the server.

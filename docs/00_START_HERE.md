@@ -1,6 +1,6 @@
 # 00 · Start here
 
-Status: **DONE** (only the 3rd seed of the main LoRA run is PENDING). Numbers: `results/tables.md`.
+Status: **DONE**. Numbers: `results/tables.md`.
 
 ---
 
@@ -39,7 +39,7 @@ Looking again after every movement is clearly best (`results/plots/chunk_sweep.p
 Normal fine-tuning of SmolVLA trains the whole action expert (~100M parameters). **LoRA** freezes those weights
 and adds small trainable "correction" matrices to a few layers: about **3M parameters, ~33× fewer**.
 We LoRA-fine-tune the *base* model on LIBERO demonstrations and test it with the identical protocol.
-Result: **45% and 46%** (two training seeds) vs **69%** for the public fully fine-tuned model, with **3.05%** of its
+Result: **45%, 46% and 48%** (three training seeds, mean 46.3%) vs **69%** for the public fully fine-tuned model, with **3.05%** of its
 trainable parameters and ~1.5 GPU-hours of training (`results/plots/lora_vs_full.png`). Honest caveat: our LoRA run is short (6,000 steps) because of limited GPU time, while the public
 model was trained much longer, so this is "cheap and short vs expensive and long".
 

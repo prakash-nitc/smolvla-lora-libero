@@ -9,7 +9,7 @@ This project uses SmolVLA (450M), a small vision-language-action (VLA) robot pol
 Everything uses LeRobot's built-in `lerobot-train` / `lerobot-eval` with documented flags (lerobot 0.7.0).
 
 ## Status
-**DONE**: all three deliverables (3rd seed of the main LoRA run pending). Log: [docs/PROGRESS.md](docs/PROGRESS.md).
+**DONE**: all three deliverables. Log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Results (LIBERO-Spatial, 100 episodes each, 95% Wilson CI)
 
@@ -18,7 +18,7 @@ Everything uses LeRobot's built-in `lerobot-train` / `lerobot-eval` with documen
 | Paper, SmolVLA 0.45B (Table 2) | 1 | 90% | – | – |
 | Public fully fine-tuned checkpoint | 1 | **69%** | 59.4–77.2 | 97,451,872 |
 | Public fully fine-tuned checkpoint | 10 / 30 / 50 | 56 / 47 / 45% | see tables | 97,451,872 |
-| **LoRA r64 (ours, 6k steps)**, seeds 1000 / 2000 | 1 | **45 / 46%** | 35.6–54.8 / 36.6–55.7 | **2,970,624 (3.05%)** |
+| **LoRA r64 (ours, 6k steps)**, seeds 1000 / 2000 / 3000 | 1 | **45 / 46 / 48%** (mean 46.3%) | 35.6–54.8 / 36.6–55.7 / 38.5–57.7 | **2,970,624 (3.05%)** |
 | LoRA r8 / r32 | 1 | 10 / 47% | 5.5–17.4 / 37.5–56.7 | 371,328 / 1,485,312 |
 | LoRA q/v only / q/v + fully trained projections | 1 | 43 / 52% | 33.7–52.8 / 42.3–61.5 | 2,580,480 / 4,215,632 |
 

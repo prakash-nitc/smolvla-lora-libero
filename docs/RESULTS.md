@@ -1,6 +1,6 @@
 # Results
 
-Status: **DONE** except the 3rd seed of the main LoRA run (PENDING). Every number cites its results file.
+Status: **DONE**. Every number cites its results file.
 
 ## Published target (source quotes)
 
@@ -115,7 +115,7 @@ Same public checkpoint, same protocol, only `n_action_steps` changes.
 | **Public full fine-tune** (`HuggingFaceVLA/smolvla_libero`) | **69%** | 59.4–77.2 | 97,451,872 | 100% | not published | `results/eval/public_nas1.json` |
 | **Our LoRA r64** (default placement), seed 1000 | **45%** | 35.6–54.8 | 2,970,624 | 3.05% | 6,000 steps × 32, 1.53 GPU-h | `results/eval/lora_r64_s1000_nas1.json` |
 | Our LoRA r64, seed 2000 | 46% | 36.6–55.7 | 2,970,624 | 3.05% | 6,000 steps × 32, 1.49 GPU-h | `results/eval/lora_r64_s2000_nas1.json` |
-| Our LoRA r64, seed 3000 | PENDING | | | | | |
+| Our LoRA r64, seed 3000 | 48% | 38.5–57.7 | 2,970,624 | 3.05% | 6,000 steps × 32, 1.67 GPU-h | `results/eval/lora_r64_s3000_nas1.json` |
 
 (Trainable params from the training logs, `num_learnable_params`; public model's from `results/model_summary.json`.
 "Total params" of our LoRA model: 453,016,800.)
@@ -123,7 +123,8 @@ Same public checkpoint, same protocol, only `n_action_steps` changes.
 **Findings:**
 - **The gap is real:** LoRA 45% (35.6–54.8) vs full fine-tune 69% (59.4–77.2): the intervals don't overlap.
 - **But LoRA got about two-thirds of the way** (45 / 69 ≈ 0.65) while training **~33× fewer parameters** (2.97M vs 97.5M) for **~1.5 GPU-hours**.
-- **Seeds agree:** seed 1000 → 45%, seed 2000 → 46%, so the LoRA result is stable, not a lucky run.
+- **Seeds agree:** seed 1000 → 45%, seed 2000 → 46%, seed 3000 → 48% (mean 46.3%), so the LoRA result is stable, not a lucky run.
+  Even the best seed's interval (38.5–57.7) stays below the public model's (59.4–77.2), so the gap holds for every seed.
 
 **Unfair differences (read these before quoting the gap):**
 1. **Training length.** Our LoRA saw 6,000 × 32 = 192,000 samples, under one pass over the 273,465-frame dataset. The paper's
@@ -180,7 +181,7 @@ Every ablation run is identical to the main run (rank 64, default placement, see
 
 1. **Reproduction gap:** 69% vs the paper's 90%, likely because the public checkpoint is not the paper's exact model (see above).
 2. **Short training:** every LoRA run is 6,000 steps (~3% of the paper's sample budget), so absolute LoRA numbers are low-budget numbers.
-3. **One seed for ablations**, three for the main run (third PENDING). Ablation conclusions rest on single runs.
+3. **One seed for ablations**, three for the main run. Ablation conclusions rest on single runs.
 4. **100 episodes per eval** → wide intervals (~18–20 points for mid-range success rates); only large differences can be shown.
 5. **Shared GPU:** timings (GPU-hours, eval minutes) were measured while another user's jobs ran; they're rough.
 6. **Simple significance rule:** "non-overlapping 95% intervals" is conservative; a proper two-proportion test could detect smaller differences.

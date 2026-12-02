@@ -8,9 +8,9 @@ Status key: **DONE** · **PARTIAL** · **PENDING**
 | 1 Setup + smoke test | DONE |
 | 2 Reproduction + chunk sweep | DONE |
 | 3 Timing + budget | DONE (D9) |
-| 4 Main LoRA run | DONE (3rd seed PENDING) |
+| 4 Main LoRA run | DONE |
 | 5 Ablations | DONE |
-| 6 Wrap-up | PARTIAL |
+| 6 Wrap-up | DONE |
 
 ---
 
@@ -37,3 +37,4 @@ Status key: **DONE** · **PARTIAL** · **PENDING**
 - Chunk sweep: 69 / 56 / 47 / 45% at n_action_steps 1 / 10 / 30 / 50: re-planning every step is clearly best.
 - LoRA r64: 45% and 46% (2 seeds) vs public 69%, with 3.05% of the trainable params. Rank 8 collapses to 10%; r32 ≈ r64; placement trend 43 → 45 → 52% but within noise.
 - **Running:** 3rd seed of the main run (train + eval). **Next:** INTERVIEW_PREP.md, README results table.
+- **3rd seed DONE:** 48% (38.5–57.7). Main LoRA run over 3 seeds: 45 / 46 / 48%, mean 46.3% (`results/tables.md`). All docs, tables and plots updated. **Project complete.**

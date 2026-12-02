@@ -17,6 +17,7 @@
 | lora_r32_s1000_nas1 | 47% | 37.5–56.7 | 1,485,312 | 1.52% | 6000 × 32 | 1.46 | `results/eval/lora_r32_s1000_nas1.json` |
 | lora_attn_only_s1000_nas1 | 43% | 33.7–52.8 | 2,580,480 | 2.65% | 6000 × 32 | 1.44 | `results/eval/lora_attn_only_s1000_nas1.json` |
 | lora_r64_s1000_nas1 | 45% | 35.6–54.8 | 2,970,624 | 3.05% | 6000 × 32 | 1.53 | `results/eval/lora_r64_s1000_nas1.json` |
+| lora_r64_s3000_nas1 | 48% | 38.5–57.7 | 2,970,624 | 3.05% | 6000 × 32 | 1.67 | `results/eval/lora_r64_s3000_nas1.json` |
 | lora_r64_s2000_nas1 | 46% | 36.6–55.7 | 2,970,624 | 3.05% | 6000 × 32 | 1.49 | `results/eval/lora_r64_s2000_nas1.json` |
 | lora_attn_fullproj_s1000_nas1 | 52% | 42.3–61.5 | 4,215,632 | 4.33% | 6000 × 32 | 1.46 | `results/eval/lora_attn_fullproj_s1000_nas1.json` |
 | public_nas1 | 69% | 59.4–77.2 | 97,451,872 | 100.0% | unknown (not published) | unknown | `results/eval/public_nas1.json` |
@@ -37,5 +38,6 @@
 |---|---|---|---|
 | 1000 | 45% | 35.6–54.8 | `results/eval/lora_r64_s1000_nas1.json` |
 | 2000 | 46% | 36.6–55.7 | `results/eval/lora_r64_s2000_nas1.json` |
+| 3000 | 48% | 38.5–57.7 | `results/eval/lora_r64_s3000_nas1.json` |
 
-Mean over 2 seed(s): 45.5% (min 45%, max 46%)
+Mean over 3 seed(s): 46.3% (min 45%, max 48%)

@@ -1,6 +1,6 @@
 # Interview prep
 
-Status: **DONE** (3rd seed of the main LoRA run PENDING; numbers below use the 2 finished seeds).
+Status: **DONE**.
 Every number here is in `results/all_runs.csv` / `results/tables.md` / `docs/RESULTS.md`.
 
 ---
@@ -29,7 +29,7 @@ Every number here is in `results/all_runs.csv` / `results/tables.md` / `docs/RES
 5. **Chunking.** "The model predicts 50 actions but the paper re-plans after every one. I swept that: 69, 56, 47, 45% for
    1, 10, 30, 50 executed actions. Closed-loop re-planning really helps, and LeRobot's default of 50 would have hidden that."
 6. **LoRA.** "From the base model, LoRA rank 64 trains 2.97M parameters, about 3% of what full fine-tuning trains. With 6,000 steps,
-   about 1.5 GPU-hours, it got 45% and 46% on two seeds. That's lower than 69%, but the public model trained far longer and is bigger."
+   about 1.5 GPU-hours, it got 45, 46 and 48% on three seeds. That's lower than 69%, but the public model trained far longer and is bigger."
 7. **Ablations.** "Rank 8 collapsed to 10%, a real drop. Rank 32 matched 64. For placement, frozen projections 43%, LoRA projections 45%,
    fully trained projections 52%: the trend makes sense, but the intervals overlap, so I don't claim it."
 8. **What I'd do next.** "Train longer, add seeds and episodes to confirm the placement trend, and check the reproduction gap
@@ -53,9 +53,9 @@ Your resume has three bullets about this project. Here are versions with the rea
 
 ### Bullet 2: LoRA vs full fine-tuning
 > *Fine-tuned SmolVLA from its base checkpoint with LoRA (2.97M trainable parameters, ~3% of full fine-tuning) using
-> LeRobot's PEFT integration; reached 45–46% success across seeds in ~1.5 GPU-hours vs 69% for the fully fine-tuned checkpoint.*
+> LeRobot's PEFT integration; reached 45–48% success across three seeds in ~1.5 GPU-hours vs 69% for the fully fine-tuned checkpoint.*
 
-- **Numbers:** 2,970,624 trainable vs 97,451,872 (3.05%); 45% (seed 1000), 46% (seed 2000); 6,000 steps × 32; 1.53 / 1.49 GPU-h.
+- **Numbers:** 2,970,624 trainable vs 97,451,872 (3.05%); 45 / 46 / 48% (seeds 1000 / 2000 / 3000, mean 46.3%); 6,000 steps × 32; 1.49–1.67 GPU-h per run.
 - **Honest status:** the gap to 69% is real (intervals don't overlap), but the comparison is unequal: our run is short (~3% of the paper's sample budget) and the public model is bigger.
 - **Next:** train LoRA longer (e.g. 30k+ steps) to see how much of the gap closes.
 
@@ -81,7 +81,7 @@ Your resume has three bullets about this project. Here are versions with the rea
 | Public checkpoint total params | 604,934,176 | `results/model_summary.json` |
 | Trained in normal (full) fine-tuning | ~97.5M (action expert; VLM frozen) | `results/model_summary.json` |
 | **LoRA r64 trainable** | **2,970,624 (3.05%)** | `results/all_runs.csv` |
-| **LoRA r64 success** | **45%, 46%** (seeds 1000, 2000) | `results/tables.md` |
+| **LoRA r64 success** | **45%, 46%, 48%** (3 seeds, mean 46.3%) | `results/tables.md` |
 | LoRA budget | 6,000 steps × 32, ~1.5 GPU-h each | `results/all_runs.csv` |
 | Rank 8 / 32 / 64 | 10 / 47 / 45% | `results/tables.md` |
 | Placement: q/v only / default / fully trained proj. | 43 / 45 / 52% | `results/tables.md` |
@@ -257,7 +257,7 @@ Your resume has three bullets about this project. Here are versions with the rea
 
 **"Why only one seed for ablations?"**
 > "GPU time. I prioritised one seed for every ablation plus extra seeds for the main run, so I know the main result is stable
-> (45%, 46%). I'm explicit that ablations with overlapping intervals aren't demonstrated."
+> (45, 46, 48% over three seeds). I'm explicit that ablations with overlapping intervals aren't demonstrated."
 
 **"Did you write any model code?"**
 > "No, deliberately. I used LeRobot's `lerobot-train`/`lerobot-eval` with documented flags, so anyone can rerun it. My code is the
