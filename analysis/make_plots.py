@@ -79,7 +79,7 @@ if len(proto):
                 capsize=3, label="Public full fine-tune (95% CI)")
     for _, r in proto.iterrows():
         name = "public full FT" if r.group == "public" else r.model.replace("LoRA ", "")
-        if r.group != "public" and r.rank == 64 and r.placement.endswith("(default)"):
+        if r.group != "public" and r["rank"] == 64 and r.placement.endswith("(default)"):
             name = f"r64 s{int(r.seed)}"
         ax.annotate(f"{name}: {r.success_pct:.0f}%", (r.trainable_params, r.success_pct),
                     textcoords="offset points", xytext=(7, -3), fontsize=8, color=TEXT)
@@ -104,7 +104,7 @@ abl = df[(df.group.isin(["rank", "placement"])) & (df.seed == 1000)]
 if len(abl):
     rank = abl[abl.group == "rank"].sort_values("rank")
     place_order = ["LoRA q/v only", "LoRA q/v + LoRA projections (default)", "LoRA q/v + fully trained projections"]
-    place = abl[(abl.rank == 64)].set_index("placement").reindex(place_order).dropna(subset=["run"]).reset_index()
+    place = abl[(abl["rank"] == 64)].set_index("placement").reindex(place_order).dropna(subset=["run"]).reset_index()
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), sharey=True)
     for ax, d, labels, title in [
         (axes[0], rank, [f"r={int(r)}\n({int(p):,} params)" for r, p in zip(rank["rank"], rank.trainable_params)], "Rank (placement = default)"),
