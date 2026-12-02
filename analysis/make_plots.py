@@ -48,11 +48,11 @@ if len(pub):
     fig, ax = plt.subplots(figsize=(6.2, 3.8))
     ax.errorbar(pub.n_action_steps, pub.success_pct, yerr=yerr(pub), color=BLUE, marker="o", markersize=6,
                 linewidth=2, capsize=3, label="Ours: public checkpoint (95% Wilson CI)")
-    label_points(ax, pub.n_action_steps, pub.success_pct)
+    label_points(ax, pub.n_action_steps, pub.success_pct, dy=-13)
     px, py = list(PAPER_TABLE13_SPATIAL), list(PAPER_TABLE13_SPATIAL.values())
     ax.plot(px, py, color=ORANGE, marker="s", markersize=6, linewidth=2, linestyle="--",
             label="Paper Table 13 (ablation model, Spatial)")
-    label_points(ax, px, py, dy=-11)
+    label_points(ax, px, py, dy=5)
     ax.set_xticks([1, 10, 30, 50])
     ax.set_xlabel("n_action_steps (actions executed before re-planning)")
     ax.set_ylabel("LIBERO-Spatial success (%)")
@@ -69,6 +69,15 @@ if len(pub):
 
 # ---------- 2. LoRA vs full fine-tuning: success vs trainable params -------------------------------------------
 proto = df[df.n_action_steps == 1].copy()
+# label placement only (keeps the crowded LoRA cluster readable); exact values are in results/tables.md
+LABEL_OFFSETS = {
+    "lora_r32_s1000_nas1": ((-8, 4), "right"),
+    "lora_attn_only_s1000_nas1": ((-8, -12), "right"),
+    "lora_r64_s1000_nas1": ((8, -13), "left"),
+    "lora_r64_s2000_nas1": ((8, 2), "left"),
+    "lora_r64_s3000_nas1": ((8, 14), "left"),
+    "lora_attn_fullproj_s1000_nas1": ((8, 4), "left"),
+}
 if len(proto):
     fig, ax = plt.subplots(figsize=(6.2, 3.8))
     full = proto[proto.group == "public"]
@@ -81,8 +90,9 @@ if len(proto):
         name = "public full FT" if r.group == "public" else r.model.replace("LoRA ", "")
         if r.group != "public" and r["rank"] == 64 and r.placement.endswith("(default)"):
             name = f"r64 s{int(r.seed)}"
+        off, ha = LABEL_OFFSETS.get(r.run, ((7, -3), "left"))
         ax.annotate(f"{name}: {r.success_pct:.0f}%", (r.trainable_params, r.success_pct),
-                    textcoords="offset points", xytext=(7, -3), fontsize=8, color=TEXT)
+                    textcoords="offset points", xytext=off, ha=ha, fontsize=8, color=TEXT)
     ax.set_xscale("log")
     ax.set_xlabel("Trainable parameters (log scale)")
     ax.set_ylabel("LIBERO-Spatial success (%)")
