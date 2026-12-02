@@ -1,6 +1,6 @@
 # 00 · Start here
 
-Status: **PARTIAL**. The story and reading map are DONE; the final numbers arrive as the experiments finish (see `RESULTS.md`).
+Status: **DONE** (only the 3rd seed of the main LoRA run is PENDING). Numbers: `results/tables.md`.
 
 ---
 
@@ -10,7 +10,7 @@ Status: **PARTIAL**. The story and reading map are DONE; the final numbers arriv
 > LIBERO-Spatial simulation benchmark with the paper's evaluation protocol. The public checkpoint scored 69%,
 > not the 90% in the paper, and I traced the likely reason. Then I fine-tuned the base model with LoRA, training
 > about 3 million parameters instead of the roughly 100 million a full fine-tune trains, compared it against the fully fine-tuned
-> checkpoint, and ran small ablations on LoRA rank and on where the adapters go, all with confidence intervals."
+> checkpoint (45% vs 69%), and ran small ablations on LoRA rank and on where the adapters go, all with confidence intervals."
 
 ## The story, step by step (2 minutes)
 
@@ -32,20 +32,24 @@ so the gap is real. Most likely reason: the public checkpoint is **not the paper
 all VLM layers, and has no published training details).
 
 Also part of deliverable 1: the **chunk-length sweep**. The model predicts 50 movements at a time. How many should
-the robot actually perform before looking again? We test 1, 10, 30 and 50. *(Result: PENDING; see `RESULTS.md`.)*
+the robot actually perform before looking again? Result: **69 / 56 / 47 / 45%** for **1 / 10 / 30 / 50** movements.
+Looking again after every movement is clearly best (`results/plots/chunk_sweep.png`).
 
 **4. Deliverable 2: LoRA vs full fine-tuning.**
 Normal fine-tuning of SmolVLA trains the whole action expert (~100M parameters). **LoRA** freezes those weights
 and adds small trainable "correction" matrices to a few layers: about **3M parameters, ~33× fewer**.
 We LoRA-fine-tune the *base* model on LIBERO demonstrations and test it with the identical protocol.
-*(Result: PENDING.)* Honest caveat: our LoRA run is short (6,000 steps) because of limited GPU time, while the public
+Result: **45% and 46%** (two training seeds) vs **69%** for the public fully fine-tuned model, with **3.05%** of its
+trainable parameters and ~1.5 GPU-hours of training (`results/plots/lora_vs_full.png`). Honest caveat: our LoRA run is short (6,000 steps) because of limited GPU time, while the public
 model was trained much longer, so this is "cheap and short vs expensive and long".
 
 **5. Deliverable 3: Ablations.**
 We retrain LoRA changing **one thing at a time**:
 - **Rank** (8 / 32 / 64): how big the correction matrices are.
 - **Placement**: LoRA only on attention layers, vs attention + fully training the small input/output layers.
-*(Results: PENDING.)* For each comparison we say whether the difference is real (confidence intervals don't overlap) or noise.
+Results: rank **8 → 10%** (too small, a real drop), **32 → 47%**, **64 → 45%** (32 vs 64: no real difference).
+Placement **43% / 45% / 52%** (frozen / LoRA / fully trained projections): the trend makes sense but is within noise
+(`results/plots/ablations.png`). For each comparison we say whether the difference is real (confidence intervals don't overlap) or noise.
 
 **6. The honesty rule.** Every number in the docs points to a results or log file. Where we don't match the paper, we say so.
 
@@ -59,7 +63,7 @@ We retrain LoRA changing **one thing at a time**:
 | 2 | `01_CONCEPTS.md` | 1 h | every idea, analogy first (LIBERO, VLA, flow matching, action chunks, LoRA, confidence intervals) |
 | 3 | `02_ARCHITECTURE.md` | 20 min | the model diagram with real tensor shapes |
 | 4 | `RESULTS.md` | 20 min | all numbers and what they mean |
-| 5 | `INTERVIEW_PREP.md` | 1 h | pitch, resume-bullet defense, ~30 Q&As, tricky questions *(written once results are in)* |
+| 5 | `INTERVIEW_PREP.md` | 1 h | pitch, resume-bullet defense, ~30 Q&As, tricky questions |
 | 6 | `DECISIONS.md` | skim | why each choice was made; each has a one-sentence interview answer |
 | – | `TROUBLESHOOTING.md` | only if asked | server setup problems (you need one sentence: "the server's GPU driver needed matching PyTorch builds") |
 

@@ -157,8 +157,8 @@ Every ablation run is identical to the main run (rank 64, default placement, see
   Its training loss also ended highest (0.488), so it fit the demonstrations worse, not just generalised worse.
 - **r32 vs r64: not demonstrated** (47% vs 45%, heavily overlapping). Doubling the rank past 32 bought nothing measurable within this budget.
 - **Likely reason r8 fails (hypothesis, not tested):** by default LoRA also adapts the small input/output layers
-  (`state_proj`, `action_in_proj`, `action_out_proj`, …). The base model was pretrained on different robots (6-D joint
-  actions, `results/model_summary.json`), so these layers must change a lot to produce LIBERO's 7-D end-effector actions,
+  (`state_proj`, `action_in_proj`, `action_out_proj`, …). The base model was pretrained on different robots (SO-100 arms
+  with 6-D actions and 3 cameras, `results/model_summary.json`), so these layers must change a lot to produce LIBERO's 7-D end-effector actions,
   and a rank-8 correction is too narrow for that.
 
 ### Placement (rank = 64)
