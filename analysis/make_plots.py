@@ -117,7 +117,7 @@ if len(abl):
     place = abl[(abl["rank"] == 64)].set_index("placement").reindex(place_order).dropna(subset=["run"]).reset_index()
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), sharey=True)
     for ax, d, labels, title in [
-        (axes[0], rank, [f"r={int(r)}\n({int(p):,} params)" for r, p in zip(rank["rank"], rank.trainable_params)], "Rank (placement = default)"),
+        (axes[0], rank, [f"r = {int(r)}\n{p / 1e6:.2f}M params" for r, p in zip(rank["rank"], rank.trainable_params)], "Rank (placement = default)"),
         (axes[1], place, ["q/v only", "q/v + LoRA proj.\n(default)", "q/v + fully\ntrained proj."], "Placement (rank = 64)"),
     ]:
         x = range(len(d))
