@@ -27,3 +27,17 @@ Every setup error we hit and how it was fixed. Format: **symptom → cause → f
 ### T6: torchcodec fails to load: `libnvrtc.so.13: cannot open shared object file`
 - **Cause:** the PyPI torchcodec 0.17.0 is also built for CUDA 13. FFmpeg itself was fine (system FFmpeg 5.1, `libavcodec.so.59`).
 - **Fix:** `torchcodec==0.17.0+cu126` from the cu126 index. **Lesson:** swap torch, torchvision and torchcodec *together* (`env/setup.sh` step 4).
+
+### T7: A second `--policy.path` flag is silently ignored
+- **Symptom:** evaluating a LoRA checkpoint by appending `--policy.path=<checkpoint>` after a config that already had `--policy.path=HuggingFaceVLA/smolvla_libero` evaluated the *public* model instead (`eval.log` showed `pretrained_path: HuggingFaceVLA/smolvla_libero`, `use_peft: False`).
+- **Cause:** LeRobot reads `--policy.path` before the other flags and uses the first one.
+- **Fix:** eval configs contain only the protocol; `scripts/eval.sh` takes the model as `POLICY=...` and passes `--policy.path` exactly once. **Lesson:** always check in the log which model was actually loaded.
+
+### T8: The first LIBERO run hangs on a question
+- **Symptom:** the first `lerobot-eval` stopped at `Do you want to specify a custom path for the dataset folder? (Y/N):`.
+- **Cause:** the LIBERO package asks this once, on first use, to create its config file.
+- **Fix:** answer `N` (use defaults). It is never asked again.
+
+### T9: In-training evaluation / W&B flags renamed in lerobot 0.7.0
+- **Symptom:** `lerobot-train: error: unrecognized arguments: --eval_freq=0 --wandb.enable=false`.
+- **Fix:** 0.7.0 names are `--env_eval_freq=0` and `--trackio.enable=false` (found with `lerobot-train --help`).

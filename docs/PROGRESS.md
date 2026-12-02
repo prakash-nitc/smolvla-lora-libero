@@ -6,11 +6,11 @@ Status key: **DONE** · **PARTIAL** · **PENDING**
 |---|---|
 | 0 Server check | DONE |
 | 1 Setup + smoke test | DONE |
-| 2 Reproduction + chunk sweep | RUNNING |
+| 2 Reproduction + chunk sweep | DONE |
 | 3 Timing + budget | DONE (D9) |
-| 4 Main LoRA run | RUNNING |
-| 5 Ablations | QUEUED |
-| 6 Wrap-up | PENDING |
+| 4 Main LoRA run | DONE (3rd seed PENDING) |
+| 5 Ablations | DONE |
+| 6 Wrap-up | PARTIAL |
 
 ---
 
@@ -31,3 +31,9 @@ Status key: **DONE** · **PARTIAL** · **PENDING**
 - Problem found and fixed: a repeated `--policy.path` flag is silently ignored by LeRobot, so eval configs now contain only the protocol.
 - **Reproduction DONE, did not match:** public checkpoint scores **69.0%** (69/100, Wilson 59.4–77.2%) vs paper 90% (`results/eval/public_nas1.json`). Likely the public checkpoint isn't the paper's exact model (605M, all VLM layers). Write-up in `docs/RESULTS.md`.
 - Written: `docs/01_CONCEPTS.md`, `docs/02_ARCHITECTURE.md` (shapes from the real debug run). Chunk sweep and main LoRA run in progress.
+
+### 2026-12-02 (afternoon)
+- **All queued runs finished overnight** without failures (`outputs/logs/queue_*.log`). Results in `results/all_runs.csv`, plots in `results/plots/`.
+- Chunk sweep: 69 / 56 / 47 / 45% at n_action_steps 1 / 10 / 30 / 50: re-planning every step is clearly best.
+- LoRA r64: 45% and 46% (2 seeds) vs public 69%, with 3.05% of the trainable params. Rank 8 collapses to 10%; r32 ≈ r64; placement trend 43 → 45 → 52% but within noise.
+- **Running:** 3rd seed of the main run (train + eval). **Next:** INTERVIEW_PREP.md, README results table.

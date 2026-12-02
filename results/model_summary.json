@@ -1,0 +1,167 @@
+{
+ "revisions": {
+  "lerobot/libero": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "lerobot/smolvla_base": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+  "HuggingFaceVLA/smolvla_libero": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102"
+ },
+ "lerobot/smolvla_base": {
+  "total_params": 450046176,
+  "trainable_params_as_loaded": 99880992,
+  "params_by_block": {
+   "model.vlm_with_expert.vlm": 350165184,
+   "model.vlm_with_expert.lm_expert": 98245840,
+   "model.state_proj.weight": 30720,
+   "model.state_proj.bias": 960,
+   "model.action_in_proj.weight": 23040,
+   "model.action_in_proj.bias": 720,
+   "model.action_out_proj.weight": 23040,
+   "model.action_out_proj.bias": 32,
+   "model.action_time_mlp_in.weight": 1036800,
+   "model.action_time_mlp_in.bias": 720,
+   "model.action_time_mlp_out.weight": 518400,
+   "model.action_time_mlp_out.bias": 720
+  },
+  "chunk_size": 50,
+  "n_action_steps": 50,
+  "num_steps_flow_matching": 10,
+  "num_vlm_layers": 16,
+  "resize_imgs_with_padding": [
+   512,
+   512
+  ],
+  "freeze_vision_encoder": true,
+  "train_expert_only": true,
+  "input_features": {
+   "observation.state": [
+    6
+   ],
+   "observation.images.camera1": [
+    3,
+    256,
+    256
+   ],
+   "observation.images.camera2": [
+    3,
+    256,
+    256
+   ],
+   "observation.images.camera3": [
+    3,
+    256,
+    256
+   ]
+  },
+  "output_features": {
+   "action": [
+    6
+   ]
+  },
+  "lora_candidate_modules": [
+   "model.action_in_proj",
+   "model.action_out_proj",
+   "model.action_time_mlp_in",
+   "model.action_time_mlp_out",
+   "model.state_proj",
+   "model.vlm_with_expert.lm_expert.layers.N.self_attn.k_proj",
+   "model.vlm_with_expert.lm_expert.layers.N.self_attn.o_proj",
+   "model.vlm_with_expert.lm_expert.layers.N.self_attn.q_proj",
+   "model.vlm_with_expert.lm_expert.layers.N.self_attn.v_proj",
+   "model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.k_proj",
+   "model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.o_proj",
+   "model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.q_proj",
+   "model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.v_proj",
+   "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.k_proj",
+   "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.q_proj",
+   "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.v_proj"
+  ]
+ },
+ "HuggingFaceVLA/smolvla_libero": {
+  "total_params": 604934176,
+  "trainable_params_as_loaded": 97451872,
+  "params_by_block": {
+   "model.vlm_with_expert.vlm": 507482304,
+   "model.vlm_with_expert.lm_expert": 96696800,
+   "model.state_proj.weight": 30720,
+   "model.state_proj.bias": 960,
+   "model.action_in_proj.weight": 15360,
+   "model.action_in_proj.bias": 480,
+   "model.action_out_proj.weight": 15360,
+   "model.action_out_proj.bias": 32,
+   "model.action_time_mlp_in.weight": 460800,
+   "model.action_time_mlp_in.bias": 480,
+   "model.action_time_mlp_out.weight": 230400,
+   "model.action_time_mlp_out.bias": 480
+  },
+  "chunk_size": 50,
+  "n_action_steps": 1,
+  "num_steps_flow_matching": 10,
+  "num_vlm_layers": 0,
+  "resize_imgs_with_padding": [
+   512,
+   512
+  ],
+  "freeze_vision_encoder": true,
+  "train_expert_only": true,
+  "input_features": {
+   "observation.images.image": [
+    3,
+    256,
+    256
+   ],
+   "observation.images.image2": [
+    3,
+    256,
+    256
+   ],
+   "observation.state": [
+    8
+   ]
+  },
+  "output_features": {
+   "action": [
+    7
+   ]
+  },
+  "lora_candidate_modules": [
+   "model.action_in_proj",
+   "model.action_out_proj",
+   "model.action_time_mlp_in",
+   "model.action_time_mlp_out",
+   "model.state_proj",
+   "model.vlm_with_expert.lm_expert.layers.N.self_attn.k_proj",
+   "model.vlm_with_expert.lm_expert.layers.N.self_attn.o_proj",
+   "model.vlm_with_expert.lm_expert.layers.N.self_attn.q_proj",
+   "model.vlm_with_expert.lm_expert.layers.N.self_attn.v_proj",
+   "model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.k_proj",
+   "model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.o_proj",
+   "model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.q_proj",
+   "model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.v_proj",
+   "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.k_proj",
+   "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.q_proj",
+   "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.v_proj"
+  ],
+  "forward_input_shapes": {
+   "action": "((1, 7), 'torch.float32')",
+   "next.reward": "float",
+   "next.done": "bool",
+   "next.truncated": "bool",
+   "info": "dict",
+   "task": "list",
+   "index": "((1,), 'torch.int64')",
+   "task_index": "((1,), 'torch.int64')",
+   "episode_index": "((1,), 'torch.int64')",
+   "frame_index": "((1,), 'torch.int64')",
+   "timestamp": "((1,), 'torch.float32')",
+   "observation.state": "((1, 8), 'torch.float32')",
+   "observation.images.image": "((1, 3, 256, 256), 'torch.float32')",
+   "observation.images.image2": "((1, 3, 256, 256), 'torch.float32')",
+   "observation.language.tokens": "((1, 22), 'torch.int64')",
+   "observation.language.attention_mask": "((1, 22), 'torch.bool')"
+  },
+  "predicted_chunk_shape": [
+   1,
+   50,
+   7
+  ]
+ }
+}
