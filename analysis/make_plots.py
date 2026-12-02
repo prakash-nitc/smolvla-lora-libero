@@ -73,9 +73,7 @@ proto = df[df.n_action_steps == 1].copy()
 LABEL_OFFSETS = {
     "lora_r32_s1000_nas1": ((-8, 4), "right"),
     "lora_attn_only_s1000_nas1": ((-8, -12), "right"),
-    "lora_r64_s1000_nas1": ((8, -13), "left"),
-    "lora_r64_s2000_nas1": ((8, 2), "left"),
-    "lora_r64_s3000_nas1": ((8, 14), "left"),
+    "lora_r64_s1000_nas1": ((8, -16), "left"),
     "lora_attn_fullproj_s1000_nas1": ((8, 4), "left"),
 }
 if len(proto):
@@ -86,12 +84,18 @@ if len(proto):
                 capsize=3, label="Our LoRA runs, 6k steps (95% CI)")
     ax.errorbar(full.trainable_params, full.success_pct, yerr=yerr(full), fmt="s", color=ORANGE, markersize=7,
                 capsize=3, label="Public full fine-tune (95% CI)")
+    main_seeds = proto[(proto.group == "rank") & (proto["rank"] == 64)].sort_values("seed")
     for _, r in proto.iterrows():
-        name = "public full FT" if r.group == "public" else r.model.replace("LoRA ", "")
-        if r.group != "public" and r["rank"] == 64 and r.placement.endswith("(default)"):
-            name = f"r64 s{int(r.seed)}"
+        is_main = r.group == "rank" and r["rank"] == 64
+        if is_main and r.seed != main_seeds.seed.min():
+            continue  # the main run's seeds share one label
+        if is_main:
+            text = f"r64 ({len(main_seeds)} seeds): " + " / ".join(f"{v:.0f}" for v in main_seeds.success_pct) + "%"
+        else:
+            name = "public full FT" if r.group == "public" else r.model.replace("LoRA ", "")
+            text = f"{name}: {r.success_pct:.0f}%"
         off, ha = LABEL_OFFSETS.get(r.run, ((7, -3), "left"))
-        ax.annotate(f"{name}: {r.success_pct:.0f}%", (r.trainable_params, r.success_pct),
+        ax.annotate(text, (r.trainable_params, r.success_pct),
                     textcoords="offset points", xytext=off, ha=ha, fontsize=8, color=TEXT)
     ax.set_xscale("log")
     ax.set_xlabel("Trainable parameters (log scale)")
