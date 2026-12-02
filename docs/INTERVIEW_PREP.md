@@ -92,6 +92,32 @@ Your resume has three bullets about this project. Here are versions with the rea
 
 ## 5. Question bank
 
+### Basics (simple questions; don't get caught on these)
+
+**Q:** What data did you train on?
+<details><summary>Answer</summary>`lerobot/libero`: 1,693 human demonstrations covering all four LIBERO suites, pinned to one exact dataset version. Each frame has two camera images, the 8-D robot state, the instruction, and the 7-D action the human took.</details>
+
+**Q:** What happens in one training step?
+<details><summary>Answer</summary>Take 32 random frames with their next 50 actions, mix those actions with noise, have the model predict how to remove the noise given the images, state and instruction, compute the squared error, and update only the LoRA weights.</details>
+
+**Q:** What does your training loss mean?
+<details><summary>Answer</summary>It's the flow-matching error: how wrong the model's "denoising direction" is, as a mean squared error. Lower means it imitates the demonstrations better. The main run ended at 0.437; rank 8 ended highest at 0.488, matching its poor success.</details>
+
+**Q:** How does the simulator decide success?
+<details><summary>Answer</summary>Each LIBERO task has a goal check (e.g. "the bowl is on the plate"). An episode succeeds if that check passes within the step limit (280 steps for Spatial in our runs). Success is binary.</details>
+
+**Q:** What is the difference between `smolvla_base` and `smolvla_libero`?
+<details><summary>Answer</summary>`smolvla_base` is pretrained on community data from SO-100 robot arms (3 cameras, 6-D state/actions); it isn't trained on LIBERO, so it must be fine-tuned first. `smolvla_libero` is a public checkpoint already fine-tuned on LIBERO (2 cameras, 8-D state, 7-D actions), and it's bigger (605M vs 450M).</details>
+
+**Q:** Why did you only evaluate on LIBERO-Spatial?
+<details><summary>Answer</summary>Scope and time: it's the suite I set out to reproduce, and each evaluation costs ~40 minutes of GPU time. The model is trained on all four suites, so other suites are a natural extension.</details>
+
+**Q:** What hardware and how long did it take?
+<details><summary>Answer</summary>One NVIDIA A40 (46 GB) on a shared college server. Each LoRA run took ~1.5 GPU-hours (6,000 steps); each evaluation at n_action_steps=1 ~35–42 minutes. Two queues ran everything overnight.</details>
+
+**Q:** What did you actually write yourself?
+<details><summary>Answer</summary>The experiment design and configs, wrapper scripts that run training/eval with every flag recorded, a queue that runs the whole plan restart-safely, and the analysis scripts that turn logs into tables and plots. The model code is LeRobot's, on purpose.</details>
+
 ### Architecture
 
 **Q:** What is SmolVLA, in one sentence?

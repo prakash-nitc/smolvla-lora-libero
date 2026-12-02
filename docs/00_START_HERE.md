@@ -55,6 +55,35 @@ Placement **43% / 45% / 52%** (frozen / LoRA / fully trained projections): the t
 
 ---
 
+## How the project works end to end (what actually happens when you run it)
+
+**Step 1: Data.** `lerobot/libero` = 1,693 recorded human demonstrations of the LIBERO tasks (all 4 suites), pinned to
+one exact version (`env/dataset_revision.txt`). Each recorded moment ("frame") has: 2 camera images, the 8-D robot state,
+the instruction text, and the 7-D action the human took.
+
+**Step 2: Training (one LoRA run = `lerobot-train`, ~1.5 GPU-hours).** Repeated 6,000 times:
+1. Take 32 random frames from the demonstrations, each with the **next 50 actions** the human took (the "chunk").
+2. Mix those true action chunks with random noise (flow matching).
+3. The model looks at the images + state + instruction and predicts how to remove the noise.
+4. Loss = how wrong that prediction was (mean squared error). Our main run ended at 0.437 (`results/all_runs.csv`).
+5. Update **only the LoRA weights** (2.97M numbers); everything else stays frozen.
+
+Every 2,000 steps a checkpoint is saved, so a crash can resume. The saved result is a small adapter file + settings.
+
+**Step 3: Evaluation (`lerobot-eval`, ~40 min per model at n_action_steps=1).** For each of the 10 Spatial tasks:
+1. Start 10 simulated robots from LIBERO's 10 fixed starting layouts.
+2. Every simulator step: render the 2 camera images + read the state → the model predicts 50 actions (10 denoising steps)
+   → the robot executes the first `n_action_steps` of them → repeat.
+3. An episode is a **success** if the simulator's goal check passes (e.g. the bowl is on the plate) within 280 steps.
+4. Count successes out of 100 → success rate + 95% Wilson interval → `eval_info.json`.
+
+**Step 4: Analysis.** `python analysis/collect_results.py && python analysis/make_plots.py` reads every `eval_info.json`
+and training log → `results/all_runs.csv` → tables (`results/tables.md`) + 3 plots (`results/plots/`).
+
+**Step 5: How it was run.** One shared NVIDIA A40 GPU on the college server. Two queues (`scripts/run_queue.sh`) ran
+everything back-to-back overnight: one trained the 7 LoRA runs one after another, the other evaluated each model as soon
+as it was ready (`outputs/logs/queue_*.log`). Every flag of every run is in `configs/`.
+
 ## Reading order
 
 | # | File | Time | What you get |

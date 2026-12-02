@@ -1,6 +1,6 @@
 # 02 · Architecture: SmolVLA and our pipeline
 
-Status: **DONE** (model section, checked against the installed code) · pipeline results **PENDING**
+Status: **DONE** (checked against the installed code; results in `RESULTS.md`)
 
 All code references are to the installed package `lerobot 0.7.0`
 (`~/venvs/smolvla/lib/python3.12/site-packages/lerobot/policies/smolvla/`).

@@ -107,7 +107,7 @@ Object, Goal, Long. Each attempt ends in binary success/failure; success rate = 
 - The paper evaluates in simulation with `n=1` (Sec 4.3) and its ablation (Table 13) shows Spatial success 89 / 89 / 76 / 54 for 1 / 10 / 30 / 50 executed steps.
 - **Gotcha we found:** LeRobot's default for `smolvla_base` is `n_action_steps=50`, while the LIBERO checkpoint's config uses 1 (`results/model_summary.json`). Using the wrong one silently changes the protocol.
 
-**In our project:** Our chunk-length sweep evaluates the public checkpoint at 1, 10, 30, 50 (D4). Results: `RESULTS.md` (PENDING until runs finish).
+**In our project:** Our chunk-length sweep evaluated the public checkpoint at 1, 10, 30, 50 (D4): **69 / 56 / 47 / 45%** success (`results/tables.md`). Re-planning every step is clearly better than executing 30 or 50 steps blind; 1 vs 10 is within noise. The n=1 eval took 41.9 min vs 8.9 min at n=50: that's the compute price of closed-loop control.
 
 **Follow-ups:**
 - *Then why predict 50 if you only use 1?* Training on chunks still helps: smoother, more consistent actions, and the same model can be deployed with larger `n` on real robots where compute/latency matters.
@@ -127,7 +127,7 @@ Object, Goal, Long. Each attempt ends in binary success/failure; success rate = 
 - **Fully trained modules** (`--peft.full_training_modules`) = layers trained normally (no LoRA), saved alongside the adapter. Useful for small, task-specific layers like the state/action projections.
 - **Why a higher learning rate?** The update is a small product B·A starting from zero; with fewer parameters each needs to move more. The LeRobot PEFT guide recommends ~10× the full fine-tuning LR (1e-4 → 1e-3).
 
-**In our project:** Rank 64 with default targets trains **2,970,624** parameters out of 453,016,800 (`outputs/smoke/3_train.log`). The ablations vary rank (8/32/64) and placement.
+**In our project:** Rank 64 with default targets trains **2,970,624** parameters out of 453,016,800 (`results/all_runs.csv`). Ablations: rank 8 → 10% (too small), 32 → 47%, 64 → 45%; placement frozen / LoRA / fully trained projections → 43 / 45 / 52% (trend, within noise).
 
 **Follow-ups:**
 - *Why does low rank work?* Fine-tuning updates tend to be low-dimensional: adapting to a new task needs a few new "directions", not a whole new matrix.
@@ -144,7 +144,7 @@ and checkpoint size (LoRA saves only the adapter). Compute per step is similar b
 through the whole network.
 
 **In our project:** The public checkpoint trains ~97M parameters (`results/model_summary.json`); our LoRA run trains ~3M.
-We compare success rate vs trainable parameters in `RESULTS.md`, and list the unfair differences (the public model is bigger and trained much longer).
+Result: LoRA **45% / 46%** (2 seeds) vs **69%** for the public model, with 3.05% of its trainable parameters and ~1.5 GPU-hours (`results/tables.md`). Unfair differences: the public model is bigger and trained much longer.
 
 **Follow-ups:**
 - *Why did LoRA training still take ~1.2 s/step?* Because the forward and backward pass still go through the whole 450M network; LoRA saves memory, not much compute.
@@ -162,7 +162,7 @@ We compare success rate vs trainable parameters in `RESULTS.md`, and list the un
 - Example from our run: 69/100 successes gives a Wilson interval of 59.4%–77.2% (`results/eval/public_nas1.json`). That's about 18 points wide, so small differences between models are noise.
 - **Seeds** change the random parts (noise in flow matching, training data order). Averaging over seeds shows how stable a result is.
 
-**In our project:** Every evaluation reports success with its Wilson CI. For each comparison, `RESULTS.md` says "real" or "within noise".
+**In our project:** Every evaluation reports success with its Wilson CI. Real differences we found: LoRA vs full fine-tune, rank 8 vs higher ranks, n=1 vs n≥30. Not demonstrated: n=1 vs n=10, r32 vs r64, the placement variants (`docs/RESULTS.md`).
 
 **Follow-ups:**
 - *Is non-overlap a proper test?* It's conservative (a simple rule). A proper test would be a two-proportion test or a paired test over the same init states.
